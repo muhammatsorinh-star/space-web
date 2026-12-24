@@ -2,7 +2,7 @@
 
 เนื้อหาภาษาไทยเล่าการค้นพบทางดาราศาสตร์ตั้งแต่ก่อตั้ง NASA จนถึงปัจจุบัน พร้อมภาพและวิดีโอ
 
-**สถานะ:** มีหน้าเว็บแล้ว เก็บโค้ดที่ https://github.com/muhammatsorinh-star/space-web (สาธารณะ) และ deploy ด้วย Vercel ทุกครั้งที่ push ขึ้น `main` เว็บจริงจะอัปเดตตาม
+**สถานะ:** เผยแพร่แล้วที่ https://space-web-zeta.vercel.app (Vercel โปรเจกต์ `space-web` แผน Hobby) โค้ดอยู่ที่ https://github.com/muhammatsorinh-star/space-web (สาธารณะ) การ push ขึ้น `main` ทำให้เว็บจริงอัปเดตทันที จึงให้ push เมื่อผู้ใช้สั่งเท่านั้น
 
 ## สิ่งที่ผู้ใช้เลือกไว้
 
