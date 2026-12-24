@@ -248,6 +248,73 @@ svg {
   transform-origin: left;
 }
 
+/* ---------- หน้าต้อนรับ ---------- */
+
+.top,
+main {
+  transition: opacity 1.2s;
+}
+
+.gated .top,
+.gated main {
+  opacity: 0;
+  transition: none;
+}
+
+.gated .hero-text {
+  animation: none;
+}
+
+.gate {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: var(--edge);
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+.gate[open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+}
+
+.gate::backdrop {
+  background: radial-gradient(circle, rgb(5 6 15 / 0.55), transparent 70%);
+}
+
+.gate h2 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+.gate h2 span {
+  white-space: nowrap;
+}
+
+.gate .button {
+  padding: 0.9rem 2.4rem;
+  border: 0;
+  font-size: 1.2rem;
+}
+
+.quiet-button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.quiet-button:hover {
+  color: var(--text);
+}
+
 /* ---------- หน้าเปิด ---------- */
 
 .hero {

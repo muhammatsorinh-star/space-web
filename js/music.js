@@ -1,6 +1,8 @@
 // เพลงบรรยากาศอวกาศ สร้างเสียงสดในเบราว์เซอร์ด้วย Web Audio จึงไม่มีไฟล์เพลงและไม่วนซ้ำเดิม
-// ใช้งานผ่าน Music.setOn(), Music.hold(), Music.unlock(), Music.hasStarted()
+// ใช้งานผ่าน Music.setOn(), Music.hold(), Music.unlock(), Music.hasStarted(), Music.allowed()
 const Music = (() => {
+  // เสียงเงียบสั้น ๆ ไว้ลองว่าเบราว์เซอร์ให้เล่นเสียงเองหรือไม่
+  const SILENCE = "data:audio/wav;base64,UklGRkIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YR4AAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=";
   const VOLUME = 0.6; // ความดังรวม 0–1
   const CHORD_SECONDS = 16;
   const LOOKAHEAD = 4; // จัดคิวโน้ตล่วงหน้ากี่วินาที
@@ -169,6 +171,12 @@ const Music = (() => {
       if (on && ctx) refresh();
     },
     hasStarted: () => started,
+    // คืน true ถ้าเบราว์เซอร์ให้เล่นเสียงได้โดยไม่ต้องรอผู้ใช้กด
+    allowed: () =>
+      Promise.race([
+        new Audio(SILENCE).play().then(() => true, () => false),
+        new Promise((resolve) => setTimeout(resolve, 1500, false)),
+      ]),
     whenStarted(callback) {
       onStart = callback;
     },

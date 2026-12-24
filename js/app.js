@@ -362,7 +362,7 @@
     if (Music.hasStarted()) {
       document.removeEventListener("click", startOnPress, true);
       document.removeEventListener("keydown", startOnPress, true);
-    } else if (!event.target.closest?.("#sound")) Music.unlock(); // ถ้ากดที่ปุ่มเสียงเอง ให้ปุ่มจัดการ
+    } else if (!event.target.closest?.("#sound, #enter-silent")) Music.unlock(); // สองปุ่มนี้จัดการเสียงเอง
   }
 
   function setupSound() {
@@ -375,6 +375,28 @@
     });
     document.addEventListener("click", startOnPress, true);
     document.addEventListener("keydown", startOnPress, true);
+    if (soundOn) openGate();
+  }
+
+  // หน้าต้อนรับ ให้ผู้ชมกดหนึ่งครั้งเพื่อให้เสียงมาพร้อมเว็บ ข้ามไปเองถ้าเบราว์เซอร์ให้เล่นเสียงได้อยู่แล้ว
+  function openGate() {
+    const gate = $("#gate");
+    const page = document.documentElement;
+    const enter = () => {
+      page.classList.remove("gated");
+      gate.close();
+    };
+    page.classList.add("gated"); // ซ่อนเนื้อหา เหลือแต่ท้องฟ้า
+    gate.addEventListener("cancel", enter);
+    gate.addEventListener("click", enter); // กดตรงไหนก็เข้าได้
+    $("#enter-silent").addEventListener("click", () => {
+      setSound(false);
+      saveChoice("sound", false);
+    });
+    Music.allowed().then((allowed) => {
+      if (allowed) enter();
+      else gate.showModal();
+    });
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
