@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>การค้นพบทางดาราศาสตร์ของ NASA 1958–2026</title>
+  <meta name="description" content="เรื่องราวการค้นพบทางดาราศาสตร์ของ NASA และพันธมิตร ตั้งแต่ปี 1958 ถึง 2026 พร้อมภาพและวิดีโอจากภารกิจ">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060f'/%3E%3Cpath d='M16 3c1 9 4 12 13 13-9 1-12 4-13 13-1-9-4-12-13-13 9-1 12-4 13-13z' fill='%23ffc46b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#era-1">ข้ามไปที่ไทม์ไลน์</a>
+
+  <header class="top" id="top">
+    <a class="brand" href="#start">การค้นพบของ NASA</a>
+    <nav class="eras-nav" id="eras-nav" aria-label="ยุคการค้นพบ"></nav>
+    <button class="motion" id="motion" type="button"></button>
+    <span class="top-progress" id="progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <img class="hero-art" id="hero-art" src="assets/hero-earthset.webp" width="1920" height="1280" alt="โลกครึ่งเสี้ยวลอยเหนือขอบดวงจันทร์ มองจากยาน Orion">
+      <div class="hero-text">
+        <h1>จักรวาลที่เราเพิ่งรู้จัก</h1>
+        <p>การค้นพบทางดาราศาสตร์ของ NASA และพันธมิตรทั่วโลก ตั้งแต่ปี 1958 ถึง 2026 เล่าผ่านภาพและวิดีโอจากภารกิจ</p>
+        <a class="button" href="#era-1">เริ่มเดินทางจากปี 1958</a>
+      </div>
+      <button class="credit-line" type="button" data-media="i/2026-artemis-2-earthset">โลกลับขอบดวงจันทร์ ถ่ายโดยลูกเรือ Artemis II เมษายน 2026 · NASA (ตัดพื้นหลังออก)</button>
+    </section>
+
+    <section class="changes" id="changes">
+      <div class="changes-head">
+        <h2>68 ปีผ่านไป เราเห็นจักรวาลต่างไปจากเดิม</h2>
+        <div id="intro-video"></div>
+      </div>
+      <ol class="changes-list">
+        <li>
+          <h3>ระบบสุริยะไม่ได้หยุดนิ่ง</h3>
+          <p>มีภูเขาไฟบน Io มหาสมุทรใต้น้ำแข็งของ Enceladus ทะเลมีเทนบน Titan และธารน้ำแข็งไนโตรเจนบนดาวพลูโต</p>
+        </li>
+        <li>
+          <h3>สสารที่เรารู้จักมีเพียงราว 5%</h3>
+          <p>จักรวาลอายุราว 13.8 พันล้านปีและกำลังขยายตัวเร็วขึ้น ส่วนใหญ่เป็นสิ่งที่ยังไม่มีใครรู้ว่าคืออะไร</p>
+          <div class="matter">
+            <div class="matter-bar" aria-hidden="true"><i class="known"></i><i class="dark"></i><i class="energy"></i></div>
+            <ul>
+              <li class="known">สสารปกติ 5%</li>
+              <li class="dark">สสารมืด 27%</li>
+              <li class="energy">พลังงานมืด 68%</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3>ดาวเคราะห์มีอยู่ทั่วไป</h3>
+          <p>ยืนยันดาวเคราะห์นอกระบบสุริยะแล้ว 6,445 ดวง (ข้อมูล ณ 8 ตุลาคม 2026)</p>
+        </li>
+        <li>
+          <h3>วัตถุดิบของชีวิตพบได้นอกโลก</h3>
+          <p>แต่จนถึงวันนี้ ยังไม่มีการยืนยันว่าพบสิ่งมีชีวิตนอกโลก</p>
+        </li>
+      </ol>
+    </section>
+
+    <div id="timeline"><noscript><p class="noscript">หน้านี้ต้องเปิดใช้ JavaScript เพื่อแสดงไทม์ไลน์และคลังภาพ</p></noscript></div>
+
+    <section class="questions">
+      <h2>สิ่งที่เรายังไม่รู้</h2>
+      <ul>
+        <li>พลังงานมืดและสสารมืดคืออะไร</li>
+        <li>มีสิ่งมีชีวิตนอกโลกหรือไม่</li>
+        <li>เหตุใดดาราจักรยุคแรกจึงสว่างและมีจำนวนมากกว่าที่ทฤษฎีคาด</li>
+      </ul>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery-head">
+        <h2>คลังภาพและวิดีโอ</h2>
+        <div class="filters" id="filters" role="group" aria-label="เลือกประเภทสื่อ"></div>
+      </div>
+      <p class="gallery-note">กดเพื่อดูเต็มจอพร้อมคำอธิบายและเครดิต เสียงบรรยายในวิดีโอเป็นภาษาอังกฤษ</p>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ข้อมูล ณ <span id="data-date"></span> ตัวเลขบางส่วนเปลี่ยนได้เมื่อมีการค้นพบใหม่ ปีของภาพคือปีของเหตุการณ์โดยประมาณ ไม่ใช่ปีที่ถ่ายเสมอไป</p>
+    <p>เว็บนี้จัดทำเพื่อการศึกษา ไม่ใช่เว็บทางการของ NASA และ NASA ไม่ได้รับรองเนื้อหาในเว็บ เครดิตและที่มาของภาพและวิดีโอแต่ละชิ้นอยู่ในหน้าดูเต็มจอ</p>
+  </footer>
+
+  <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-title"></dialog>
+  <dialog class="viewer" id="viewer" aria-label="ดูภาพและวิดีโอเต็มจอ"></dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/space.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# ต้นฉบับที่ใหญ่เกินไปสำหรับ GitHub เก็บไว้ในเครื่อง เว็บใช้ไฟล์ -web.mp4 แทน
+vdeos/2017-cassini-infrared-saturn.mp4
+vdeos/2017-neutron-star-merger.mp4
+
+.claude/settings.local.json
+.vercel
+.env*

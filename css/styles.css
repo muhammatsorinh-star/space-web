@@ -1,0 +1,1245 @@
+/* ---------- ตัวแปรธีม ---------- */
+
+@font-face {
+  font-family: "Sarabun";
+  src: url("../fonts/Sarabun_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sarabun";
+  src: url("../fonts/Sarabun_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --void: #05060f;
+  --panel: #0d0f22;
+  --panel-raised: #171a35;
+  --line: #2f3358;
+  --text: #f3f0e8;
+  --text-dim: #c5c7dc;
+  --star: #ffc46b; /* สีเน้น: แสงดาว */
+  --star-ink: #241502;
+  --violet: #8b7bff;
+  --blue: #3f6ff0;
+
+  --edge: clamp(1.1rem, 4.5vw, 4.5rem);
+  --content: 1240px;
+  --radius: 14px;
+  --top-height: 64px;
+}
+
+/* ---------- พื้นฐาน ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--top-height) - 1px);
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--line) var(--void);
+  color-scheme: dark;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.0625rem/1.75 "Sarabun", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--star);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--star);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--star);
+  color: var(--star-ink);
+}
+
+#space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--star);
+  color: var(--star-ink);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.noscript {
+  padding: 4rem var(--edge);
+}
+
+/* ---------- แถบบน ---------- */
+
+.top {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--top-height);
+  padding-inline: var(--edge);
+  background: linear-gradient(rgb(5 6 15 / 0.94), rgb(5 6 15 / 0.8));
+}
+
+.brand {
+  flex: none;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.eras-nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 0.15rem;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.eras-nav a {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.35;
+  text-decoration: none;
+  outline-offset: -4px;
+  transition: color 0.2s;
+}
+
+.eras-nav b {
+  font-variant-numeric: tabular-nums;
+}
+
+.eras-nav span {
+  font-size: 0.8125rem;
+}
+
+.eras-nav a:hover {
+  color: var(--text);
+}
+
+.eras-nav a[aria-current] {
+  color: var(--star);
+}
+
+.motion,
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgb(13 15 34 / 0.85);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.motion:hover,
+.icon-button:hover {
+  border-color: var(--star);
+  background: var(--panel-raised);
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.top-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--star));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- หน้าเปิด ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--top-height) + 2rem) var(--edge) 6rem;
+  overflow: hidden;
+}
+
+.hero-art {
+  position: absolute;
+  bottom: -3%;
+  left: calc(70% - 0.474 * var(--art-width));
+  width: var(--art-width);
+  max-width: none;
+  height: auto;
+  transform: translateY(var(--shift, 0));
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 97%);
+  mask-image: linear-gradient(#000 72%, transparent 97%);
+  --art-width: max(1180px, 104vw);
+}
+
+.hero-text {
+  position: relative;
+  max-width: 34rem;
+  animation: rise 1.2s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6.4vw, 5.4rem);
+  line-height: 1.22;
+}
+
+.hero-text p {
+  max-width: 29rem;
+  margin: 1rem 0 2rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  background: var(--star);
+  color: var(--star-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background: #ffd590;
+  transform: translateY(-2px);
+}
+
+.credit-line {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.credit-line:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.hero .credit-line {
+  position: absolute;
+  bottom: 1.2rem;
+  left: var(--edge);
+  right: var(--edge);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* ---------- สี่เรื่องที่เปลี่ยนไป ---------- */
+
+.changes {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: calc(var(--content) + 2 * var(--edge));
+  margin-inline: auto;
+  padding: clamp(4rem, 10vw, 8rem) var(--edge);
+}
+
+.changes h2,
+.questions h2,
+.gallery h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+.changes-head {
+  align-self: start;
+}
+
+.intro {
+  width: 100%;
+  margin-top: 2rem;
+  aspect-ratio: 16 / 9;
+}
+
+.changes-list > li + li {
+  margin-top: 2.6rem;
+}
+
+.changes-list h3 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+}
+
+.changes-list p {
+  color: var(--text-dim);
+}
+
+.matter {
+  margin-top: 1rem;
+}
+
+.matter-bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+
+.matter-bar i {
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.matter .known {
+  --tone: var(--star);
+}
+
+.matter .dark {
+  --tone: #4f90ff;
+}
+
+.matter .energy {
+  --tone: #9a63e0;
+}
+
+.matter-bar .known {
+  flex: 5;
+}
+
+.matter-bar .dark {
+  flex: 27;
+}
+
+.matter-bar .energy {
+  flex: 68;
+}
+
+.matter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.matter li::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+/* ---------- ยุค ---------- */
+
+.era-open {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(92svh, 620px);
+  padding: calc(var(--top-height) + 2rem) var(--edge) 4rem;
+  overflow-x: clip; /* ดาวเคราะห์ยื่นพ้นขอบบนล่างได้ แต่ไม่ดันหน้าให้กว้างขึ้น */
+}
+
+.era-art {
+  position: absolute;
+  inset: 0;
+}
+
+.era-art img {
+  position: absolute;
+  max-width: none;
+}
+
+.scene .era-art {
+  -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 62%), linear-gradient(transparent, #000 24%, #000 68%, transparent);
+  mask-image: linear-gradient(90deg, transparent 12%, #000 62%), linear-gradient(transparent, #000 24%, #000 68%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.scene .era-art img {
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  transform: translateY(var(--shift, 0));
+}
+
+#era-1 .era-art img {
+  left: auto;
+  right: 0;
+  width: min(100%, 1300px);
+  object-position: 50% 55%;
+}
+
+#era-1 .era-art {
+  -webkit-mask-image: linear-gradient(270deg, #000 max(24%, 480px), transparent min(74%, 1200px)), linear-gradient(transparent, #000 24%, #000 68%, transparent);
+  mask-image: linear-gradient(270deg, #000 max(24%, 480px), transparent min(74%, 1200px)), linear-gradient(transparent, #000 24%, #000 68%, transparent);
+}
+
+.globe .era-art img {
+  top: 50%;
+  right: -9%;
+  width: min(60vw, 100svh);
+  height: auto;
+  transform: translateY(calc(-50% + var(--shift, 0px)));
+}
+
+.era-text {
+  position: relative;
+  max-width: 33rem;
+}
+
+#era-5 .era-open {
+  justify-content: flex-end;
+}
+
+#era-5 .era-art img {
+  right: auto;
+  left: -9%;
+}
+
+.era-years {
+  color: var(--star);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.era h2 {
+  margin: 0.2rem 0 1rem;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  line-height: 1.25;
+}
+
+.era-lead {
+  margin-bottom: 1.6rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+}
+
+/* ---------- เส้นเวลา ---------- */
+
+.stories {
+  position: relative;
+  max-width: calc(var(--content) + 2 * var(--edge));
+  margin-inline: auto;
+  padding: 3rem var(--edge) 7rem;
+}
+
+.stories::before,
+.stories::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+.stories::after {
+  background: linear-gradient(var(--violet), var(--star));
+  transform: scaleY(var(--filled, 0));
+  transform-origin: top;
+}
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 6.5rem);
+  align-items: start;
+}
+
+.story + .story {
+  margin-top: 4rem;
+}
+
+/* ปีค้างอยู่ข้างการ์ดของตัวเองระหว่างเลื่อน */
+.when {
+  position: sticky;
+  top: calc(var(--top-height) + 1.5rem);
+}
+
+.story:nth-child(odd) .when {
+  text-align: right;
+}
+
+.story:nth-child(even) .when {
+  grid-area: 1 / 2;
+}
+
+.story:nth-child(even) .card {
+  grid-area: 1 / 1;
+}
+
+.node {
+  position: absolute;
+  z-index: 1;
+  top: 3.1rem;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--void);
+  transform: translate(-50%, -50%);
+  transition: background 0.5s, border-color 0.5s, box-shadow 0.5s;
+}
+
+.lit .node {
+  border-color: var(--star);
+  background: var(--star);
+  box-shadow: 0 0 0 6px rgb(255 196 107 / 0.18), 0 0 30px 6px rgb(255 196 107 / 0.5);
+}
+
+.year {
+  display: block;
+  color: #7f84b5;
+  font-size: clamp(3.6rem, 8vw, 7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  transition: color 0.6s;
+}
+
+.lit .year {
+  color: var(--text);
+}
+
+.who {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgb(13 15 34 / 0.92);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+}
+
+.card:hover {
+  border-color: var(--star);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+}
+
+.card.reveal.seen:hover {
+  transform: translateY(-6px);
+}
+
+.card:has(button:focus-visible) {
+  outline: 3px solid var(--star);
+  outline-offset: 3px;
+}
+
+.card-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #000;
+}
+
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .card-art img {
+  transform: scale(1.05);
+}
+
+/* ภาพที่ต้องจัดตำแหน่งเฉพาะ */
+.card-art .art-first-light {
+  scale: 1.34; /* ตัดมุมขาวนอกแผนที่วงรีออก */
+}
+
+.card-art .art-moon-origin,
+.card-art .art-mars-water {
+  object-position: 50% 45%;
+}
+
+.card-art .art-io {
+  object-position: 20% 30%;
+}
+
+.card-art .art-van-allen {
+  object-position: 50% 20%;
+}
+
+.card-text {
+  padding: 1.2rem 1.4rem 1.3rem;
+}
+
+.card h3 {
+  font-size: 1.4rem;
+}
+
+.card h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  outline: none;
+}
+
+.card h3 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-text p {
+  margin-top: 0.35rem;
+  color: var(--text-dim);
+}
+
+.card-text .card-meta {
+  margin-top: 0.7rem;
+  color: var(--star);
+  font-size: 0.95rem;
+}
+
+.sim {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(5 6 15 / 0.86);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.card-art .sim,
+.tile .sim {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+}
+
+/* ---------- ค่อย ๆ ปรากฏ ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.seen {
+  opacity: 1;
+  transform: none;
+}
+
+.card.reveal.seen {
+  transition: opacity 0.9s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+}
+
+/* ---------- คำถาม ---------- */
+
+.questions {
+  max-width: calc(var(--content) + 2 * var(--edge));
+  margin-inline: auto;
+  padding: 5rem var(--edge) 7rem;
+}
+
+.questions h2 {
+  color: var(--star);
+}
+
+.questions ul {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+.questions li {
+  max-width: 24em;
+  font-size: clamp(1.5rem, 3.4vw, 2.7rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ---------- คลังภาพ ---------- */
+
+.gallery {
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: 4rem var(--edge) 6rem;
+}
+
+.gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 0.3rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  transition: border-color 0.2s;
+}
+
+.filters button:hover {
+  border-color: var(--star);
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--star);
+  background: var(--star);
+  color: var(--star-ink);
+  font-weight: 700;
+}
+
+.gallery-note {
+  margin: 0.6rem 0 1.6rem;
+  color: var(--text-dim);
+}
+
+.wall {
+  --row: clamp(130px, 17vw, 250px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wall::after {
+  content: "";
+  flex: 1000 1 0; /* ไม่ให้แถวสุดท้ายยืดจนใหญ่ผิดส่วน */
+}
+
+.wall .tile {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  height: calc(var(--row) * 1.15);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #000;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tile:hover img {
+  transform: scale(1.05);
+}
+
+.tile-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.2rem 0.8rem 0.6rem;
+  background: linear-gradient(transparent, rgb(5 6 15 / 0.88) 65%);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.play {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.1rem 0.7rem 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: var(--star);
+  color: var(--star-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ท้ายหน้า ---------- */
+
+.foot {
+  display: grid;
+  gap: 0.8rem;
+  padding: 3rem var(--edge) 4rem;
+  border-top: 1px solid var(--line);
+  background: rgb(5 6 15 / 0.8);
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.foot p {
+  max-width: 62em;
+}
+
+/* ---------- หน้าต่างรายละเอียด ---------- */
+
+dialog {
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(3 4 10 / 0.78);
+}
+
+dialog[open] {
+  animation: open 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.story-dialog {
+  width: min(1120px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(900px, calc(100dvh - 2rem));
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.story-close {
+  position: sticky;
+  z-index: 2;
+  top: 1rem;
+  height: 0;
+  padding-right: 1rem;
+}
+
+.story-close .close {
+  margin-left: auto;
+}
+
+.story-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.4rem, 4vw, 3.2rem);
+}
+
+.story-text > p + p {
+  margin-top: 1rem;
+}
+
+.story-when {
+  padding-right: 3rem;
+  color: var(--text-dim);
+}
+
+.story-when b {
+  margin-right: 0.4em;
+  color: var(--star);
+  font-size: 1.5rem;
+}
+
+.story-text h2 {
+  margin: 0.3rem 0 1.2rem;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  outline: none;
+}
+
+.note {
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  background: var(--panel-raised);
+}
+
+.story-media {
+  display: grid;
+  align-content: start;
+  gap: 1.6rem;
+}
+
+.story-media .tile {
+  width: 100%;
+}
+
+.story-media .tile img {
+  height: auto;
+  max-height: 430px;
+}
+
+.story-media .tile-title {
+  display: none;
+}
+
+.story-media figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.story-media small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+}
+
+/* ---------- ดูเต็มจอ ---------- */
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0.8rem;
+  border: 0;
+  background: rgb(3 4 10 / 0.96);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template: "bar bar bar" auto "prev stage next" minmax(0, 1fr) "info info info" auto / 44px minmax(0, 1fr) 44px;
+  gap: 0.6rem;
+}
+
+.viewer-bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0.4rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage img,
+.stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ย่อให้พอดีจอได้ แต่ไม่ขยายภาพความละเอียดต่ำจนแตก */
+.stage img {
+  object-fit: scale-down;
+}
+
+.stage img {
+  transition: opacity 0.35s;
+}
+
+.stage img.loading {
+  opacity: 0;
+}
+
+.prev {
+  grid-area: prev;
+  align-self: center;
+}
+
+.next {
+  grid-area: next;
+  align-self: center;
+}
+
+.single .prev,
+.single .next,
+.single .viewer-count {
+  visibility: hidden;
+}
+
+.viewer-info {
+  grid-area: info;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0.2rem 0.6rem 0.6rem;
+  text-align: center;
+}
+
+.viewer-info h2 {
+  font-size: 1.25rem;
+}
+
+.viewer-info .sim {
+  margin-left: 0.6rem;
+  background: var(--panel-raised);
+  vertical-align: 0.15em;
+}
+
+.viewer-info p {
+  line-height: 1.6;
+}
+
+.viewer-info .viewer-credit {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- จอเล็กลง ---------- */
+
+@media (max-width: 1080px) {
+  .eras-nav span {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .brand {
+    display: none;
+  }
+
+  .top {
+    gap: 0.5rem;
+    padding-inline: 0.4rem 0.6rem;
+  }
+
+  .eras-nav {
+    justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    padding-right: 28px;
+  }
+
+  .changes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    align-items: flex-start;
+    padding-top: calc(var(--top-height) + 6svh);
+  }
+
+  .hero-art {
+    --art-width: max(860px, 120vw);
+    left: calc(68% - 0.474 * var(--art-width));
+  }
+
+  .era-open {
+    align-items: flex-end;
+  }
+
+  .scene .era-art,
+  #era-1 .era-art {
+    -webkit-mask-image: linear-gradient(transparent 4%, #000 24%, rgb(0 0 0 / 0.9) 45%, transparent 82%);
+    mask-image: linear-gradient(transparent 4%, #000 24%, rgb(0 0 0 / 0.9) 45%, transparent 82%);
+  }
+
+  .scene .era-art img,
+  #era-1 .era-art img {
+    inset: 0;
+    width: 100%;
+    height: 78%;
+  }
+
+  .globe .era-art img {
+    top: 30%;
+    right: -22%;
+    width: min(105vw, 60svh);
+  }
+
+  #era-5 .era-art img {
+    left: -22%;
+  }
+
+  .stories {
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+  }
+
+  .stories::before,
+  .stories::after {
+    left: var(--edge);
+  }
+
+  .story {
+    display: block;
+    padding-left: 1.7rem;
+  }
+
+  .story + .story {
+    margin-top: 3.5rem;
+  }
+
+  .story:nth-child(odd) .when {
+    text-align: left;
+  }
+
+  .node {
+    top: 1.75rem;
+    left: 0;
+  }
+
+  .year {
+    font-size: 3.6rem;
+  }
+
+  .when {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .story-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer {
+    padding: 0.5rem;
+  }
+
+  .viewer[open] {
+    grid-template: "bar bar bar" auto "stage stage stage" minmax(0, 1fr) "prev . next" auto "info info info" auto / 44px 1fr 44px;
+  }
+}
+
+/* ---------- เมื่อปิดแอนิเมชัน ---------- */
+
+.still {
+  scroll-behavior: auto;
+}
+
+.still *,
+.still *::before,
+.still *::after,
+.still dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+
+.still .reveal {
+  opacity: 1;
+  transform: none;
+}
