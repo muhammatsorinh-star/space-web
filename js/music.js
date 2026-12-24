@@ -1,5 +1,5 @@
 // เพลงบรรยากาศอวกาศ สร้างเสียงสดในเบราว์เซอร์ด้วย Web Audio จึงไม่มีไฟล์เพลงและไม่วนซ้ำเดิม
-// ใช้งานผ่าน Music.setOn(), Music.hold()
+// ใช้งานผ่าน Music.setOn(), Music.hold(), Music.unlock(), Music.hasStarted()
 const Music = (() => {
   const VOLUME = 0.6; // ความดังรวม 0–1
   const CHORD_SECONDS = 16;
@@ -123,6 +123,8 @@ const Music = (() => {
   let ctx, master, schedule, queueTimer, sleepTimer;
   let on = false;
   let held = false;
+  let started = false; // เสียงเคยออกจริงแล้ว
+  let onStart = () => {};
 
   function build() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -131,6 +133,11 @@ const Music = (() => {
     master.connect(new DynamicsCompressorNode(ctx, { threshold: -14, ratio: 6 })).connect(ctx.destination);
     schedule = createScore(ctx, master);
     document.addEventListener("visibilitychange", refresh);
+    ctx.addEventListener("statechange", () => {
+      if (started || ctx.state !== "running") return;
+      started = true;
+      onStart();
+    });
   }
 
   function refresh() {
@@ -151,11 +158,19 @@ const Music = (() => {
 
   return {
     createScore,
-    // เรียกครั้งแรกต้องมาจากการกดของผู้ใช้ เพราะเบราว์เซอร์ไม่ให้เล่นเสียงเอง
+    // ถ้าเบราว์เซอร์ยังไม่ให้เล่นเสียงเอง เพลงจะรออยู่จนเรียก unlock()
     setOn(value) {
       on = value;
       if (on && !ctx) build();
       refresh();
+    },
+    // เรียกตอนผู้ใช้กดในหน้า เพื่อเริ่มเพลงที่รออยู่
+    unlock() {
+      if (on && ctx) refresh();
+    },
+    hasStarted: () => started,
+    whenStarted(callback) {
+      onStart = callback;
     },
     // พักเพลงชั่วคราว เช่น ขณะดูวิดีโอ
     hold(value) {

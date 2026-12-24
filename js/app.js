@@ -344,37 +344,37 @@
     button.title = label;
   }
 
-  let soundOn = false;
+  let soundOn = true; // เปิดเสียงไว้ตั้งแต่ต้น เว้นแต่ผู้ใช้เคยปิด
+
+  function showSound() {
+    const label = !soundOn ? "เปิดเสียงเพลง" : Music.hasStarted() ? "ปิดเสียงเพลง" : "เล่นเพลง";
+    updateButton($("#sound"), soundOn ? ICONS.soundOn : ICONS.soundOff, label);
+  }
 
   function setSound(on) {
     soundOn = on;
-    updateButton($("#sound"), on ? ICONS.soundOn : ICONS.soundOff, on ? "ปิดเสียงเพลง" : "เปิดเสียงเพลง");
     Music.setOn(on);
+    showSound();
   }
 
-  // เบราว์เซอร์ไม่ให้เล่นเสียงก่อนผู้ใช้กดอะไรสักอย่าง เพลงจึงเริ่มเมื่อกดครั้งแรกในหน้า
-  function startOnFirstPress(event) {
-    if (navigator.userActivation && !navigator.userActivation.isActive) return; // เช่น ปุ่ม Esc ไม่นับเป็นการกด
-    if (event.target.closest?.("#sound")) return; // กดที่ปุ่มเสียงเอง ให้ปุ่มจัดการ
-    stopWaiting();
-    setSound(true);
-  }
-
-  function stopWaiting() {
-    document.removeEventListener("click", startOnFirstPress, true);
-    document.removeEventListener("keydown", startOnFirstPress, true);
+  // เบราว์เซอร์มักไม่ให้เล่นเสียงก่อนผู้ใช้กดอะไรสักอย่าง จึงเริ่มเพลงที่รออยู่เมื่อมีการกดในหน้า
+  function startOnPress(event) {
+    if (Music.hasStarted()) {
+      document.removeEventListener("click", startOnPress, true);
+      document.removeEventListener("keydown", startOnPress, true);
+    } else if (!event.target.closest?.("#sound")) Music.unlock(); // ถ้ากดที่ปุ่มเสียงเอง ให้ปุ่มจัดการ
   }
 
   function setupSound() {
-    setSound(false);
+    Music.whenStarted(showSound);
+    setSound(readChoice("sound") !== "off");
     $("#sound").addEventListener("click", () => {
-      stopWaiting();
+      if (soundOn && !Music.hasStarted()) return Music.unlock(); // เปิดอยู่แต่ยังไม่มีเสียง กดแล้วให้เริ่มเล่น
       setSound(!soundOn);
       saveChoice("sound", soundOn);
     });
-    if (readChoice("sound") === "off") return;
-    document.addEventListener("click", startOnFirstPress, true);
-    document.addEventListener("keydown", startOnFirstPress, true);
+    document.addEventListener("click", startOnPress, true);
+    document.addEventListener("keydown", startOnPress, true);
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
