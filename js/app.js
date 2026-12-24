@@ -59,6 +59,8 @@
     pause: "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z",
     close: "M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z",
     prev: "M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z",
+    soundOn: "M3 9v6h4l5 5V4L7 9zM14 8v8a4.5 4.5 0 0 0 0-8zM14 3.3v2.1a7 7 0 0 1 0 13.2v2.1a9 9 0 0 0 0-17.4z",
+    soundOff: "M3 9v6h4l5 5V4L7 9zM21.6 9.4 20.2 8l-2.4 2.4L15.4 8 14 9.4l2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4-2.4-2.4z",
     next: "M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z",
   };
 
@@ -221,6 +223,7 @@
     const id = viewerIds[viewerIndex];
     const media = MEDIA[id];
     const stage = $(".stage", viewer);
+    Music.hold(isVideo(id)); // ไม่ให้เพลงทับเสียงในวิดีโอ
 
     if (isVideo(id)) {
       const video = el("video", { controls: true, preload: "none", playsinline: true, poster: media.thumb, src: media.file, "aria-label": media.title });
@@ -272,6 +275,7 @@
       stopVideo();
       $(".stage", viewer).replaceChildren();
       Space.hold(false);
+      Music.hold(false);
     });
     viewer.addEventListener("keydown", (event) => {
       if (event.target.tagName === "VIDEO") return; // ลูกศรใช้เลื่อนเวลาในวิดีโอ
@@ -317,42 +321,82 @@
     show(groups[0]);
   }
 
-  // ---------- การเคลื่อนไหว ----------
+  // ---------- ปุ่มเสียงและการเคลื่อนไหว ----------
+
+  // จำสิ่งที่ผู้ใช้เลือกไว้ในเครื่อง บางเบราว์เซอร์ปิด localStorage เมื่อเปิดจากไฟล์
+  function readChoice(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveChoice(key, on) {
+    try {
+      localStorage.setItem(key, on ? "on" : "off");
+    } catch {}
+  }
+
+  function updateButton(button, path, label) {
+    button.replaceChildren(icon(path));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  let soundOn = false;
+
+  function setSound(on) {
+    soundOn = on;
+    updateButton($("#sound"), on ? ICONS.soundOn : ICONS.soundOff, on ? "ปิดเสียงเพลง" : "เปิดเสียงเพลง");
+    Music.setOn(on);
+  }
+
+  // เบราว์เซอร์ไม่ให้เล่นเสียงก่อนผู้ใช้กดอะไรสักอย่าง เพลงจึงเริ่มเมื่อกดครั้งแรกในหน้า
+  function startOnFirstPress(event) {
+    if (navigator.userActivation && !navigator.userActivation.isActive) return; // เช่น ปุ่ม Esc ไม่นับเป็นการกด
+    if (event.target.closest?.("#sound")) return; // กดที่ปุ่มเสียงเอง ให้ปุ่มจัดการ
+    stopWaiting();
+    setSound(true);
+  }
+
+  function stopWaiting() {
+    document.removeEventListener("click", startOnFirstPress, true);
+    document.removeEventListener("keydown", startOnFirstPress, true);
+  }
+
+  function setupSound() {
+    setSound(false);
+    $("#sound").addEventListener("click", () => {
+      stopWaiting();
+      setSound(!soundOn);
+      saveChoice("sound", soundOn);
+    });
+    if (readChoice("sound") === "off") return;
+    document.addEventListener("click", startOnFirstPress, true);
+    document.addEventListener("keydown", startOnFirstPress, true);
+  }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let motionOn = true;
 
-  function readMotionChoice() {
-    try {
-      return localStorage.getItem("motion");
-    } catch {
-      return null; // บางเบราว์เซอร์ปิด localStorage เมื่อเปิดจากไฟล์
-    }
-  }
-
   function setMotion(on) {
     motionOn = on;
     document.documentElement.classList.toggle("still", !on);
-    const label = on ? "หยุดแอนิเมชัน" : "เล่นแอนิเมชัน";
-    const button = $("#motion");
-    button.replaceChildren(icon(on ? ICONS.pause : ICONS.play));
-    button.setAttribute("aria-label", label);
-    button.title = label;
+    updateButton($("#motion"), on ? ICONS.pause : ICONS.play, on ? "หยุดแอนิเมชัน" : "เล่นแอนิเมชัน");
     Space.setPlaying(on);
     onScroll();
   }
 
   function setupMotion() {
-    const saved = readMotionChoice();
+    const saved = readChoice("motion");
     setMotion(saved ? saved === "on" : !reducedMotion.matches);
     $("#motion").addEventListener("click", () => {
       setMotion(!motionOn);
-      try {
-        localStorage.setItem("motion", motionOn ? "on" : "off");
-      } catch {}
+      saveChoice("motion", motionOn);
     });
     reducedMotion.addEventListener("change", () => {
-      if (!readMotionChoice()) setMotion(!reducedMotion.matches);
+      if (!readChoice("motion")) setMotion(!reducedMotion.matches);
     });
   }
 
@@ -449,6 +493,7 @@
   setupDialogs();
   Space.start($("#space"));
   setupMotion();
+  setupSound();
   setupReveal();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);

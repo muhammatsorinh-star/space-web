@@ -209,7 +209,12 @@ a:hover {
   color: var(--star);
 }
 
-.motion,
+.controls {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
 .icon-button {
   display: grid;
   flex: none;
@@ -223,7 +228,6 @@ a:hover {
   transition: background 0.2s, border-color 0.2s;
 }
 
-.motion:hover,
 .icon-button:hover {
   border-color: var(--star);
   background: var(--panel-raised);
